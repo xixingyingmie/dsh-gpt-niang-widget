@@ -32,7 +32,7 @@
   "scripts": {
     "build": "node tools/build-gptniang.mjs",
     "check": "node tools/build-gptniang.mjs --check",
-    "verify": "node tools/build-gptniang.mjs --check && node --check lib/gptniang-index.js && node --check lib/gptniang-widget.js && node tools/verify-host-routes.mjs && node tools/verify-widget-exec.cjs && node tools/verify-coexist.mjs",
+    "verify": "node tools/build-gptniang.mjs --check && node --check lib/gptniang-index.js && node --check lib/gptniang-widget.js && node tools/verify-accounting.mjs && node tools/verify-host-routes.mjs && node tools/verify-dsh-compat.mjs && node tools/verify-widget-exec.cjs && node tools/verify-coexist.mjs",
     "copy": "node tools/dump-copy.mjs --write",
     "preview": "node tools/preview-widget.mjs"
   },

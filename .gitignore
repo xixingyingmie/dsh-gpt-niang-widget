@@ -26,4 +26,5 @@ node_modules/
 *.bak
 *.bak2
 *.bak-devpaths
+/assets/gptniang1.png.bak-*
 _patch_*.patch

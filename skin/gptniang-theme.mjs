@@ -125,6 +125,11 @@ export const WHITE_FILL = '#faf8fe'
 // ⚠️ 本表在 rename() **之后**应用，所以左右两侧都要写**改名后**的字符串。
 // ⚠️ EXACT 是字面量 split/join：某条对不上就是静默 no-op，不会报错。
 export const EXACT = [
+  // 旧宿主自己判请求；新 Host 已认证并向 handler 传入 Peer。
+  ["    if (!connectionFence()) {","    const hostOwnsRouteAuth = (() => {\n      try {\n        const conn = ctx.get('connection') || ctx.connection\n        return !!conn && typeof conn.admit === 'function' && typeof conn.requestRejection !== 'function'\n      } catch (err) { return false }\n    })()\n    if (!connectionFence() && !hostOwnsRouteAuth) {"],
+  ["      const wrapped = Object.assign({}, route, {\n        handler: async (req, res) => {\n          if (rejected(req, res)) return","      const wrapped = Object.assign({}, route, hostOwnsRouteAuth ? { auth: 'required' } : {}, {\n        handler: async (req, res, peer) => {\n          if (hostOwnsRouteAuth && WRITE_METHODS.has(String(req?.method || 'GET').toUpperCase()) && peer?.principal?.kind !== 'owner') {\n            res.writeHead(403, { 'Cache-Control': 'no-store' })\n            return res.end()\n          }\n          if (rejected(req, res)) return"],
+  // 多账本只影响消费展示；预算提醒保留当前账本口径。
+  ["checkUsageAlerts(nb, state.todayUsage)", "checkUsageAlerts(nb, data.accounting && typeof data.accounting.amount === 'number' ? data.accounting.amount : state.todayUsage)"],
   // 上游 IMAGE_CANDIDATES 是 [DSniang1.png, DSniang02.png] 两个候选；本项目只随包
   // 发一张图，两条改名后都指向同一文件会变成重复项，这里收敛成单候选
   // （保持「第一个可读的胜出」语义不变）。
