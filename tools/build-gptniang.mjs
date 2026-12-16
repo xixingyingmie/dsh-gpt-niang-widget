@@ -411,7 +411,7 @@ function build() {
   const report = {}
   const banner = (what, from) =>
     '// ⚠️ 本文件由 tools/build-gptniang.mjs 生成，请勿手改。\n' +
-    '// 上游源：' + path.relative(ROOT, from) + '\n' +
+    '// 上游源：' + path.relative(ROOT, from).split(path.sep).join('/') + '\n' +
     '// 要改命名空间/配色/台词：改 skin/gptniang-theme.mjs 后重新构建。\n' +
     '// ' + what + '\n'
 
