@@ -125,6 +125,8 @@ export const WHITE_FILL = '#faf8fe'
 // ⚠️ 本表在 rename() **之后**应用，所以左右两侧都要写**改名后**的字符串。
 // ⚠️ EXACT 是字面量 split/join：某条对不上就是静默 no-op，不会报错。
 export const EXACT = [
+  // 多账本只影响消费展示；预算提醒保留当前账本口径。
+  ["checkUsageAlerts(nb, state.todayUsage)", "checkUsageAlerts(nb, data.accounting && typeof data.accounting.amount === 'number' ? data.accounting.amount : state.todayUsage)"],
   // 上游 IMAGE_CANDIDATES 是 [DSniang1.png, DSniang02.png] 两个候选；本项目只随包
   // 发一张图，两条改名后都指向同一文件会变成重复项，这里收敛成单候选
   // （保持「第一个可读的胜出」语义不变）。
